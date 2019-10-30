@@ -6,8 +6,6 @@ type ParamsType = {
 };
 
 export async function getTransactions({ elasticUrl, size }: ParamsType) {
-  console.warn(elasticUrl);
-
   try {
     const { data } = await axios.post(`${elasticUrl}/transactions/_search`, {
       query: { match_all: {} },
@@ -16,9 +14,9 @@ export async function getTransactions({ elasticUrl, size }: ParamsType) {
       size: 50,
     });
 
-    const transactionsArray = data.hits.hits.map((transaction: any) => transaction._source);
+    const resultsArray = data.hits.hits.map((entry: any) => entry._source);
 
-    return transactionsArray;
+    return resultsArray;
   } catch (err) {
     return [];
   }
