@@ -3,11 +3,10 @@ import { useLocation } from 'react-router-dom';
 import { Navbar } from 'react-bootstrap';
 import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useGlobalState } from '../../../context';
-import elrondLogo from './../../../assets/img/elrond.svg';
+import { useGlobalState } from 'context';
+import elrondLogo from 'assets/img/elrond.svg';
 import TestnetSwitcher from './TestnetSwitcher';
-
-import { TestnetLink, Search } from './../../../sharedComponents';
+import { TestnetLink, Search } from 'sharedComponents';
 
 export default function SiteNavbar() {
   const [expanded, setExpanded] = React.useState(false);
