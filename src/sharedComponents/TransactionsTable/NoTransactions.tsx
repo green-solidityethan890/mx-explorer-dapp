@@ -1,17 +1,16 @@
+import * as React from 'react';
 import { faExchangeAlt } from '@fortawesome/pro-regular-svg-icons/faExchangeAlt';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React from 'react';
+import { PageState } from 'sharedComponents';
 
-export default function FailedTransaction() {
+export default function NoTransactions() {
   return (
-    <div>
-      <div className="card">
-        <div className="card-body card-details" data-testid="errorScreen">
-          <div className="empty">
-            <FontAwesomeIcon icon={faExchangeAlt} className="empty-icon" />
-            <span className="h4 empty-heading">No transactions</span>
-          </div>
-        </div>
+    <div className="card">
+      <div className="card-body">
+        <PageState
+          icon={faExchangeAlt}
+          title="No transactions"
+          className="py-spacer d-flex h-100 align-items-center justify-content-center"
+        />
       </div>
     </div>
   );
