@@ -13,6 +13,7 @@ const EpochGear = ({ stats }: { stats: typeof initialStats }) => {
   const [nextEpoch, setNextEpoch] = React.useState<any>();
   // const [hours, setHours] = React.useState('0');
   // const [minutes, setMinutes] = React.useState('0');
+  const [epochDurationSec, setEpochDurationSec] = React.useState(0);
   const [percentRemaining, setPercentRemaining] = React.useState(0);
   const [roundsLeft, setRoundsLeft] = React.useState<number | undefined>();
 
@@ -23,6 +24,7 @@ const EpochGear = ({ stats }: { stats: typeof initialStats }) => {
 
       if (ref.current !== null) {
         setNextEpoch(nextEpochDate);
+        setEpochDurationSec(6 * stats.roundsPerEpoch);
         setRoundsLeft(stats.roundsPerEpoch - stats.roundsPassed);
       }
     }
@@ -46,7 +48,7 @@ const EpochGear = ({ stats }: { stats: typeof initialStats }) => {
 
     // const hours = moment.utc(diff).format('H');
     // const minutes = moment.utc(diff).format('mm');
-    const percentRemaining = ((nextEpoch.unix() - now.unix()) * 100) / 86400;
+    const percentRemaining = ((nextEpoch.unix() - now.unix()) * 100) / epochDurationSec;
 
     if (ref.current !== null) {
       // setHours(hours);
