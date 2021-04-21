@@ -1,8 +1,7 @@
 import React from 'react';
 import { faCogs } from '@fortawesome/pro-regular-svg-icons/faCogs';
 import { adapter, Loader, Pager, PageState } from 'sharedComponents';
-import { NodesTable } from 'sharedComponents';
-import Filters from './Filters';
+import { NodesTable, NodesFilters } from 'sharedComponents';
 import { useFilters } from 'helpers';
 import { useLocation } from 'react-router-dom';
 import NodesTabs from 'components/Nodes/NodesLayout/NodesTabs';
@@ -41,7 +40,7 @@ const Nodes = () => {
         <NodesTabs />
 
         <div className="card-header-item">
-          <Filters />
+          <NodesFilters />
         </div>
       </div>
 
