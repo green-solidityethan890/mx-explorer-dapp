@@ -6,6 +6,7 @@ import { useFilters } from 'helpers';
 import { useLocation } from 'react-router-dom';
 import NodesTabs from 'components/Nodes/NodesLayout/NodesTabs';
 import { NodeType } from 'context/state';
+import { validatorsRoutes } from 'routes';
 
 const Nodes = () => {
   const ref = React.useRef(null);
@@ -40,7 +41,7 @@ const Nodes = () => {
         <NodesTabs />
 
         <div className="card-header-item">
-          <NodesFilters />
+          <NodesFilters baseRoute={validatorsRoutes.nodes} />
         </div>
       </div>
 
