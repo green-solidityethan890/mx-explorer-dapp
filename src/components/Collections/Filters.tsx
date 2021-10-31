@@ -23,11 +23,11 @@ const Filters = () => {
       ...rest,
       ...(searchValue ? { search: searchValue } : {}),
     }).toString();
-    history.push(`/tokens?${nextUrlParams}`);
+    history.push(`/collections?${nextUrlParams}`);
   };
 
   return (
-    <div className="tokens-filters d-flex align-items-start align-items-md-center justify-content-md-between flex-column flex-md-row">
+    <div className="collections-filters d-flex align-items-start align-items-md-center justify-content-md-between flex-column flex-md-row">
       <div className="my-1 my-md-0">
         <div role="search">
           <div className="input-group input-group-seamless">
@@ -42,8 +42,8 @@ const Filters = () => {
                 }
               }}
               placeholder="Search"
-              name="tokensSearch"
-              data-testid="tokensSearch"
+              name="collectionsSearch"
+              data-testid="collectionsSearch"
             />
             <div className="input-group-append">
               {inputValue ? (
