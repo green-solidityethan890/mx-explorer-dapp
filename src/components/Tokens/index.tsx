@@ -2,12 +2,14 @@ import * as React from 'react';
 import { Loader, adapter, NetworkLink, Trim, Pager } from 'sharedComponents';
 import NoTokens from './NoTokens';
 import FailedTokens from './FailedTokens';
-import { urlBuilder, useFilters, useURLSearchParams, types } from 'helpers';
+import { urlBuilder, useFilters, useURLSearchParams, types, useActiveRoute } from 'helpers';
 import Filters from './Filters';
 import { useLocation } from 'react-router-dom';
+import { tokensRoutes } from 'routes';
 
 const Tokens = () => {
   const ref = React.useRef(null);
+  const activeRoute = useActiveRoute();
   const { page } = useURLSearchParams();
   const { search } = useLocation();
   const { getQueryObject, size } = useFilters();
@@ -47,8 +49,45 @@ const Tokens = () => {
               <div className="col-12">
                 <div className="card">
                   <div className="card-header">
-                    <div className="card-header-item">
-                      <Filters />
+                    <div className="card-header-item d-flex align-items-center justify-content-between">
+                      <h6 data-testid="title">Tokens</h6>
+                    </div>
+                    <div className="card-header-item d-flex justify-content-between align-items-center">
+                      <div className="nodes-filters d-flex align-items-start align-items-md-center justify-content-md-between flex-column flex-md-row">
+                        <ul className="list-inline m-0">
+                          <li className="list-inline-item my-1 my-md-0">
+                            <NetworkLink
+                              to={tokensRoutes.tokens}
+                              className={`btn btn-sm btn-outline-light btn-pill mr-2 ${
+                                activeRoute(tokensRoutes.tokens) ? 'active' : ''
+                              }`}
+                            >
+                              Tokens
+                            </NetworkLink>
+                            <NetworkLink
+                              to={tokensRoutes.tokensMeta}
+                              className={`btn btn-sm btn-outline-light btn-pill mr-2 ${
+                                activeRoute(tokensRoutes.tokensMeta) ? 'active' : ''
+                              }`}
+                            >
+                              Meta-ESDT
+                            </NetworkLink>
+                          </li>
+                        </ul>
+                        <Filters />
+                      </div>
+                      {tokens && tokens.length > 0 && (
+                        <div className="d-none d-sm-flex">
+                          <Pager
+                            page={String(page)}
+                            total={
+                              totalTokens !== '...' ? Math.min(totalTokens, 10000) : totalTokens
+                            }
+                            itemsPerPage={25}
+                            show={tokens.length > 0}
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -59,14 +98,14 @@ const Tokens = () => {
                           <table className="table">
                             <thead>
                               <tr>
-                                <th>Name</th>
                                 <th>Token</th>
-                                <th>Owner Account</th>
+                                <th>Name</th>
+                                <th>Owner</th>
                               </tr>
                             </thead>
                             <tbody data-testid="tokensTable">
                               {tokens.map((token, i) => (
-                                <tr key={token.name}>
+                                <tr key={token.identifier}>
                                   <td>
                                     <div className="d-flex align-items-center">
                                       <NetworkLink
@@ -84,12 +123,12 @@ const Tokens = () => {
                                               className="token-icon mr-1"
                                             />
                                           )}
-                                          <div>{token.name}</div>
+                                          <div>{token.identifier}</div>
                                         </div>
                                       </NetworkLink>
                                     </div>
                                   </td>
-                                  <td>{token.identifier}</td>
+                                  <td>{token.name}</td>
                                   <td>
                                     <div className="d-flex trim-size-xl">
                                       <NetworkLink
