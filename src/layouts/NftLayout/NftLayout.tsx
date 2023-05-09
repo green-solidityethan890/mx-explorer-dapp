@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useParams, Outlet } from 'react-router-dom';
 
 import { Loader } from 'components';
-import { useAdapter, useGetPage, useGetHash } from 'hooks';
+import { useAdapter, useGetPage } from 'hooks';
 import { activeNetworkSelector } from 'redux/selectors';
 import { setNft } from 'redux/slices';
 
 import { FailedNftDetails } from './FailedNftDetails';
 import { NftDetailsCard } from './NftDetailsCard';
 
-export const NftLayout = ({ children }: { children: React.ReactNode }) => {
+export const NftLayout = () => {
   const ref = useRef(null);
   const { firstPageRefreshTrigger } = useGetPage();
 
@@ -18,7 +19,7 @@ export const NftLayout = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useDispatch();
   const { getNft } = useAdapter();
 
-  const identifier = useGetHash();
+  const { hash: identifier } = useParams();
 
   const [dataReady, setDataReady] = useState<boolean | undefined>();
 
@@ -55,7 +56,7 @@ export const NftLayout = ({ children }: { children: React.ReactNode }) => {
         {!loading && !failed && (
           <div className='container page-content'>
             <NftDetailsCard />
-            {children}
+            <Outlet />
           </div>
         )}
       </div>
