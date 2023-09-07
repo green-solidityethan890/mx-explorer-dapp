@@ -1,4 +1,3 @@
-import { AssertionError } from 'chai';
 import {
   ApiEndpointsEnum,
   ApiMethodsEnum,
@@ -8,15 +7,12 @@ import {
 
 describe('Blocks', () => {
   beforeEach(() => {
-    cy.visit('/');
-    cy.get('.links > [href="/blocks"]').click();
-    cy.checkUrl(RoutesEnum.blocks);
+    cy.accesPage(RoutesEnum.blocks);
   });
 
   it('should display de header elements', () => {
-    cy.contains('Blocks');
-    cy.contains('Total Accounts');
-    cy.contains('Block Height');
+    cy.checkHeaderElements('Blocks');
+    cy.checkUrl(RoutesEnum?.blocks);
   });
 
   it('should properly display the table', () => {
@@ -33,11 +29,7 @@ describe('Blocks', () => {
     cy.checkTableHead(tableHead);
   });
   it('should properly change the table page', () => {
-    cy.paginationHandler();
-    cy.checkUrl(RoutesEnum.blocks);
-    cy.apiIntercept(ApiMethodsEnum.GET, `${ApiEndpointsEnum.blocks}/`);
-    cy.get('[aria-label="Last Page"]').first().click();
-    cy.verifyApiResponse(`${ApiEndpointsEnum.blocks}/`);
+    cy.paginationHandler(RoutesEnum.blocks);
   });
   it('should acces the block details page', () => {
     cy.viewport(1000, 3000);
