@@ -37,7 +37,7 @@ export const Accounts = () => {
   };
 
   const fetchAccountsCount = () => {
-    getAccountsCount().then(({ data: count, success }) => {
+    getAccountsCount({}).then(({ data: count, success }) => {
       if (ref.current !== null && success) {
         setTotalAccounts(count);
       }
