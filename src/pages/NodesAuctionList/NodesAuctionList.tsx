@@ -12,7 +12,8 @@ import {
   PageState,
   NodesTableHero,
   NodesTable,
-  AuctionListFilters
+  AuctionListFilters,
+  NodesAuctionListTable
 } from 'components';
 import { processNodesIdentities } from 'helpers';
 import {
@@ -206,7 +207,7 @@ export const NodesAuctionList = () => {
     );
   };
 
-  useEffect(fetchNodes, [searchParams]);
+  useEffect(fetchNodes, []);
 
   return (
     <div className='card nodes-auction-list'>
@@ -215,15 +216,6 @@ export const NodesAuctionList = () => {
         <div className='card-header-item table-card-header d-flex justify-content-between align-items-center flex-wrap gap-3'>
           <NodesTableHero />
           <AuctionListFilters />
-          {dataReady === true && (isCustomSize || !hasNoFilters) && (
-            <Pager
-              itemsPerPage={pageSize}
-              total={totalNodes}
-              className='d-flex ms-auto me-auto me-sm-0'
-              showFirstAndLast={false}
-              show
-            />
-          )}
         </div>
       </div>
 
@@ -241,23 +233,9 @@ export const NodesAuctionList = () => {
       )}
 
       {dataReady === true && nodes.length > 0 && (
-        <>
-          <div className='card-body'>
-            <NodesTable auctionList showPosition={hasNoFilters}>
-              <NodesTable.Body
-                nodes={nodes}
-                auctionList
-                showPosition={hasNoFilters}
-              />
-            </NodesTable>
-          </div>
-          {(isCustomSize || !hasNoFilters) && (
-            <div className='card-footer table-footer'>
-              <PageSize />
-              <Pager total={totalNodes} itemsPerPage={pageSize} show />
-            </div>
-          )}
-        </>
+        <div className='card-body'>
+          <NodesAuctionListTable />
+        </div>
       )}
     </div>
   );
