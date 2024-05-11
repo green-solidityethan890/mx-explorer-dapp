@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 
+import { ELLIPSIS } from 'appConstants';
 import {
   Loader,
   Pager,
@@ -31,7 +32,9 @@ export const ProviderDetails = () => {
   const sort = useGetSort();
   const [dataReady, setDataReady] = useState<boolean | undefined>();
   const [nodes, setNodes] = useState<NodeType[]>([]);
-  const [totalNodes, setTotalNodes] = useState<number | '...'>('...');
+  const [totalNodes, setTotalNodes] = useState<number | typeof ELLIPSIS>(
+    ELLIPSIS
+  );
 
   const { type, status, isAuctioned } = nodeFilters;
 
