@@ -10,6 +10,7 @@ import { FetchApiDataProps, useFetchApiData } from './useFetchApiData';
 export interface FetchTransactionsProps
   extends Omit<FetchApiDataProps, 'onApiData'> {
   hasMaxTransactionsSize?: boolean;
+  uuid?: string;
 }
 
 export interface TransactionsWebsocketResponseType {
